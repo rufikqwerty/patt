@@ -1,5 +1,5 @@
 {
-  "date_or_day": "03.01 ПЯТНИЦА",
+  "date_or_day": "11.12.2026 ПЯТНИЦА",
   "bells": {
     "1": "08:30-09:50",
     "2": "10:00-11:20",
@@ -10,14 +10,32 @@
   },
   "lessons": [
     {
-      "pair": 5,
-      "subject": "ПЯТНИЦА 2ОНС",
+      "pair": 1,
+      "subject": "Инженерная графика",
+      "teacher": "Никитина А.М.",
+      "room": "401"
+    },
+    {
+      "pair": 2,
+      "subject": "Основы электроники",
+      "teacher": "Столповских Н.Р.",
+      "room": "203Л"
+    },
+    {
+      "pair": 3,
+      "subject": "Нет пары",
+      "teacher": "",
+      "room": ""
+    },
+    {
+      "pair": 4,
+      "subject": "Нет пары",
       "teacher": "",
       "room": ""
     }
   ],
-  "parser_mode": "text_fallback",
+  "parser_mode": "gemini_vision:gemini-flash-latest",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/904/601na91ogl06wqyfwwiieukb7s9pj42u/Izmeneniya-v-raspisanii-na-11.12-PT.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-11 00:05:09"
+  "updated_at_msk": "2026-12-11 00:07:46"
 }
