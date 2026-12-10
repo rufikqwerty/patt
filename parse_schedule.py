@@ -16,34 +16,75 @@ TARGET_GROUP = "2МЭ"
 OUTPUT_PATH = "docs/schedule.json"
 
 
-def find_building3_pdf_url() -> str:
-    headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
-    }
-    resp = requests.get(SCHEDULE_PAGE_URL, headers=headers, timeout=30)
-    print("HTTP статус:", resp.status_code, "| Финальный URL:", resp.url, "| Размер HTML:", len(resp.text))
+def resolve_pdf_from_viewer(viewer_url: str, headers: dict) -> str:
+    if ".pdf" in viewer_url.lower():
+        return viewer_url
+
+    resp = requests.get(viewer_url, headers=headers, timeout=30)
     resp.raise_for_status()
 
+    # Ищем прямую ссылку на .pdf внутри HTML просмотрщика
+    m = re.search(r"https?://[^\s\"'<>]+\.pdf|/[^\s\"'<>]+\.pdf", resp.text, flags=re.IGNORECASE)
+    if m:
+        return urljoin(resp.url, m.group(0))
+
     soup = BeautifulSoup(resp.text, "html.parser")
-    title = soup.title.string.strip() if soup.title and soup.title.string else "нет title"
-    print("Title страницы:", title)
+    for tag in soup.find_all(["a", "iframe", "embed", "object"]):
+        for attr in ("href", "src", "data-src", "data-url"):
+            val = tag.get(attr)
+            if val and ".pdf" in str(val).lower():
+                return urljoin(resp.url, str(val))
 
-    all_links = []
-    for a in soup.find_all("a", href=True):
-        href = a["href"].strip()
-        full_url = urljoin(resp.url, href)
-        txt = " ".join(a.get_text(" ", strip=True).split())
-        all_links.append((txt, full_url))
+    raise RuntimeError(f"Не удалось извлечь прямой PDF из просмотрщика: {viewer_url}")
 
-    print("Всего ссылок <a>:", len(all_links))
-    for txt, u in all_links[:40]:
-        print(f" - '{txt[:50]}' -> {u}")
 
-    for _, u in all_links:
-        if ".pdf" in u.lower():
-            return u
+def find_building3_pdf_url() -> str:
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        "Referer": SCHEDULE_PAGE_URL,
+    }
+    resp = requests.get(SCHEDULE_PAGE_URL, headers=headers, timeout=30)
+    resp.raise_for_status()
+    soup = BeautifulSoup(resp.text, "html.parser")
 
-    raise RuntimeError("Прямых PDF-ссылок в HTML не найдено.")
+    # Ищем заголовок 3 корпуса и берём ссылки с sf-src внутри ближайшего контейнера
+    candidates = []
+    for heading in soup.find_all(["h1", "h2", "h3", "h4"]):
+        h_text = " ".join(heading.get_text(" ", strip=True).split()).lower()
+        if "учебный корпус № 3" in h_text or "корпус № 3" in h_text or "ленинградская, 11" in h_text:
+            container = heading.find_parent("div", class_=re.compile(r"\brow\b")) or heading.parent
+            if not container:
+                continue
+            for a in container.find_all("a", attrs={"sf-src": True}):
+                sf_src = a.get("sf-src", "").strip()
+                label = " ".join(a.get_text(" ", strip=True).split())
+                if sf_src:
+                    candidates.append((label, urljoin(resp.url, sf_src)))
+
+    # Запасной вариант: если заголовок не зацепился, берём все ссылки с sf-src на странице
+    if not candidates:
+        for a in soup.find_all("a", attrs={"sf-src": True}):
+            sf_src = a.get("sf-src", "").strip()
+            label = " ".join(a.get_text(" ", strip=True).split())
+            if sf_src:
+                candidates.append((label, urljoin(resp.url, sf_src)))
+
+    print("Найдено ссылок sf-src:", len(candidates))
+    for label, u in candidates:
+        print(f" - '{label}' -> {u}")
+
+    if not candidates:
+        raise RuntimeError("Не найдено ни одной ссылки с атрибутом sf-src.")
+
+    # Предпочитаем ссылки с изменениями в расписании
+    chosen_label, chosen_viewer_url = candidates[0]
+    for label, u in candidates:
+        if "измен" in label.lower() or "распис" in label.lower():
+            chosen_label, chosen_viewer_url = label, u
+            break
+
+    print(f"Выбрано: '{chosen_label}' -> {chosen_viewer_url}")
+    return resolve_pdf_from_viewer(chosen_viewer_url, headers)
 
     candidates = []
     for a in soup.find_all("a", href=True):
