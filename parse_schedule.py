@@ -15,6 +15,14 @@ from pypdf import PdfReader
 SCHEDULE_PAGE_URL = "https://patt.karelia.ru/students/schedule/"
 TARGET_GROUP = "2МЭ"
 OUTPUT_PATH = "docs/schedule.json"
+DEFAULT_GEMINI_API_KEY = ""
+
+
+def get_gemini_api_key() -> str:
+    env_key = (os.environ.get("GEMINI_API_KEY") or "").strip()
+    if env_key:
+        return env_key
+    return DEFAULT_GEMINI_API_KEY.strip()
 
 
 def fetch_rendered_page() -> tuple[str, dict[str, str], str]:
@@ -207,10 +215,44 @@ def extract_pdf_text(pdf_bytes: bytes) -> str:
     return "\n".join((page.extract_text() or "") for page in reader.pages).strip()
 
 
+def get_candidate_models(api_key: str) -> list[str]:
+    preferred = [
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-lite",
+        "gemini-2.0-flash",
+        "gemini-2.0-flash-001",
+        "gemini-flash-latest",
+    ]
+    discovered: list[str] = []
+    try:
+        resp = requests.get(
+            f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}",
+            timeout=20,
+        )
+        print("ListModels статус:", resp.status_code)
+        if resp.ok:
+            for m in resp.json().get("models", []):
+                name = m.get("name", "")
+                methods = m.get("supportedGenerationMethods", [])
+                if "generateContent" in methods and name.startswith("models/"):
+                    short_name = name.replace("models/", "", 1)
+                    if "flash" in short_name and "embedding" not in short_name:
+                        discovered.append(short_name)
+            print("Доступные flash-модели:", discovered[:10])
+    except Exception as exc:
+        print("Не удалось получить список моделей:", exc)
+
+    ordered: list[str] = []
+    for name in preferred + discovered:
+        if name not in ordered:
+            ordered.append(name)
+    return ordered
+
+
 def parse_with_gemini_vision(pdf_bytes: bytes, target_group: str) -> dict | None:
-    api_key = os.environ.get("GEMINI_API_KEY")
+    api_key = get_gemini_api_key()
     if not api_key:
-        print("GEMINI_API_KEY не задан — пропускаю Vision.")
+        print("API-ключ Gemini не задан — пропускаю Vision.")
         return None
 
     doc = fitz.open(stream=pdf_bytes, filetype="pdf")
@@ -229,24 +271,23 @@ def parse_with_gemini_vision(pdf_bytes: bytes, target_group: str) -> dict | None
     ]
 
     for page in doc:
-        pix = page.get_pixmap(dpi=160)
+        pix = page.get_pixmap(dpi=150)
         b64 = base64.b64encode(pix.tobytes("png")).decode("ascii")
         parts.append({"inline_data": {"mime_type": "image/png", "data": b64}})
 
-    models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"]
     payload = {
         "contents": [{"parts": parts}],
         "generationConfig": {"responseMimeType": "application/json"},
     }
 
-    for model_name in models:
+    for model_name in get_candidate_models(api_key):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
         try:
             r = requests.post(url, json=payload, timeout=90)
             print(f"Модель {model_name}: статус {r.status_code}")
-            if r.status_code == 404:
+            if not r.ok:
+                print(f"Ответ {model_name}: {r.text[:300]}")
                 continue
-            r.raise_for_status()
             raw_text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
             parsed = json.loads(raw_text)
             parsed["parser_mode"] = f"gemini_vision:{model_name}"
