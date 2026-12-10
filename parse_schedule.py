@@ -23,7 +23,6 @@ def resolve_pdf_from_viewer(viewer_url: str, headers: dict) -> str:
     resp = requests.get(viewer_url, headers=headers, timeout=30)
     resp.raise_for_status()
 
-    # Ищем прямую ссылку на .pdf внутри HTML просмотрщика
     m = re.search(r"https?://[^\s\"'<>]+\.pdf|/[^\s\"'<>]+\.pdf", resp.text, flags=re.IGNORECASE)
     if m:
         return urljoin(resp.url, m.group(0))
@@ -41,75 +40,32 @@ def resolve_pdf_from_viewer(viewer_url: str, headers: dict) -> str:
 def find_building3_pdf_url() -> str:
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
         "Referer": SCHEDULE_PAGE_URL,
     }
     resp = requests.get(SCHEDULE_PAGE_URL, headers=headers, timeout=30)
-    resp.raise_for_status()
-    soup = BeautifulSoup(resp.text, "html.parser")
+    html = resp.text
+    print("Status:", resp.status_code, "Final URL:", resp.url, "Length:", len(html))
+    print("Содержит 'pdf.viewer':", "pdf.viewer" in html)
+    print("Содержит '3 корпус' или 'корпус № 3':", ("3 корпус" in html.lower() or "корпус № 3" in html.lower()))
+    print("Начало HTML:\n", html[:1200])
 
-    # Ищем заголовок 3 корпуса и берём ссылки с sf-src внутри ближайшего контейнера
-    candidates = []
-    for heading in soup.find_all(["h1", "h2", "h3", "h4"]):
-        h_text = " ".join(heading.get_text(" ", strip=True).split()).lower()
-        if "учебный корпус № 3" in h_text or "корпус № 3" in h_text or "ленинградская, 11" in h_text:
-            container = heading.find_parent("div", class_=re.compile(r"\brow\b")) or heading.parent
-            if not container:
-                continue
-            for a in container.find_all("a", attrs={"sf-src": True}):
-                sf_src = a.get("sf-src", "").strip()
-                label = " ".join(a.get_text(" ", strip=True).split())
-                if sf_src:
-                    candidates.append((label, urljoin(resp.url, sf_src)))
+    # Пробуем вытащить любой pdf.viewer или .pdf прямо регуляркой из сырого HTML
+    matches = re.findall(
+        r"/simai\.data/modal/pdf\.viewer\.php\?[^\"'\s<>]+|https?://[^\"'\s<>]+\.pdf|/upload/[^\"'\s<>]+\.pdf",
+        html,
+        flags=re.IGNORECASE,
+    )
+    print("Совпадений в сыром HTML:", len(matches))
+    for m in matches[:20]:
+        print(" -", m)
 
-    # Запасной вариант: если заголовок не зацепился, берём все ссылки с sf-src на странице
-    if not candidates:
-        for a in soup.find_all("a", attrs={"sf-src": True}):
-            sf_src = a.get("sf-src", "").strip()
-            label = " ".join(a.get_text(" ", strip=True).split())
-            if sf_src:
-                candidates.append((label, urljoin(resp.url, sf_src)))
+    if matches:
+        chosen = urljoin(resp.url, matches[0])
+        return resolve_pdf_from_viewer(chosen, headers)
 
-    print("Найдено ссылок sf-src:", len(candidates))
-    for label, u in candidates:
-        print(f" - '{label}' -> {u}")
-
-    if not candidates:
-        raise RuntimeError("Не найдено ни одной ссылки с атрибутом sf-src.")
-
-    # Предпочитаем ссылки с изменениями в расписании
-    chosen_label, chosen_viewer_url = candidates[0]
-    for label, u in candidates:
-        if "измен" in label.lower() or "распис" in label.lower():
-            chosen_label, chosen_viewer_url = label, u
-            break
-
-    print(f"Выбрано: '{chosen_label}' -> {chosen_viewer_url}")
-    return resolve_pdf_from_viewer(chosen_viewer_url, headers)
-
-    candidates = []
-    for a in soup.find_all("a", href=True):
-        href = a["href"].strip()
-        if ".pdf" not in href.lower():
-            continue
-        full_url = urljoin(SCHEDULE_PAGE_URL, href)
-        link_text = " ".join(a.get_text(" ", strip=True).split()).lower()
-        parent_text = " ".join(a.parent.get_text(" ", strip=True).split()).lower() if a.parent else ""
-        context = f"{link_text} {parent_text} {href.lower()}"
-
-        score = 0
-        if re.search(r"(корп\.?\s*3|3\s*корп|к\.?\s*3|\b3\b)", context):
-            score += 10
-        if any(k in context for k in ("измен", "распис", "пн", "вт", "ср", "чт", "пт", "сб")):
-            score += 3
-        if re.search(r"(корп\.?\s*[1245]|к\.?\s*[1245])", context) and "3" not in link_text:
-            score -= 5
-
-        candidates.append((score, full_url))
-
-    candidates.sort(key=lambda x: x[0], reverse=True)
-    if not candidates or candidates[0][0] <= 0:
-        raise RuntimeError("Не удалось найти ссылку на PDF расписания для 3 корпуса.")
-    return candidates[0][1]
+    raise RuntimeError("Сайт вернул HTML без ссылок на расписание.")
 
 
 def normalize_time_range(raw: str) -> str | None:
@@ -156,15 +112,17 @@ def extract_day_and_date(text: str) -> str:
 
 
 def parse_group_from_text(text: str, target_group: str) -> list[dict]:
-    # Ищем блок целевой группы (например "2МЭ" или "2 МЭ") до следующей группы или подписи
     pattern = re.compile(r"\b2\s*МЭ\b", flags=re.IGNORECASE)
     match = pattern.search(text)
     if not match:
         return []
 
     chunk = text[match.start() : match.start() + 1400]
-    # Обрезаем по следующей группе вида "3МЭ", "2ЭЛ", "Утверждаю"
-    stop = re.search(r"\b(?:[1-4]\s*(?:TM|ТМ|ЭЛ|ЭСИР|МЭ|OHC|ККМ)|Утверждаю)\b", chunk[10:], flags=re.IGNORECASE)
+    stop = re.search(
+        r"\b(?:[1-4]\s*(?:TM|ТМ|ЭЛ|ЭСИР|МЭ|OHC|ККМ)|Утверждаю)\b",
+        chunk[10:],
+        flags=re.IGNORECASE,
+    )
     if stop:
         chunk = chunk[: 10 + stop.start()]
 
@@ -191,7 +149,6 @@ def parse_group_from_text(text: str, target_group: str) -> list[dict]:
             else:
                 item["subject"] = (item["subject"] + " " + ln).strip()
 
-    # Убираем совсем пустые хвосты без данных
     result = []
     for item in lessons:
         if item["subject"] or item["teacher"] or item["room"]:
@@ -255,7 +212,6 @@ def main() -> None:
     bells = parse_bells_from_text(text)
     lessons = parse_group_from_text(text, TARGET_GROUP)
 
-    # Если PDF — картинка/скан или парсер текста не нашёл пары/звонки — включаем Gemini Vision
     if len(text) < 80 or not bells or not lessons:
         data = parse_with_gemini_vision(pdf_bytes, TARGET_GROUP)
     else:
