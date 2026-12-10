@@ -207,10 +207,11 @@ def extract_pdf_text(pdf_bytes: bytes) -> str:
     return "\n".join((page.extract_text() or "") for page in reader.pages).strip()
 
 
-def parse_with_gemini_vision(pdf_bytes: bytes, target_group: str) -> dict:
+def parse_with_gemini_vision(pdf_bytes: bytes, target_group: str) -> dict | None:
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
-        raise RuntimeError("Нужен Vision-разбор, но GEMINI_API_KEY не задан в Secrets репозитория.")
+        print("GEMINI_API_KEY не задан — пропускаю Vision.")
+        return None
 
     doc = fitz.open(stream=pdf_bytes, filetype="pdf")
     parts = [
@@ -228,21 +229,32 @@ def parse_with_gemini_vision(pdf_bytes: bytes, target_group: str) -> dict:
     ]
 
     for page in doc:
-        pix = page.get_pixmap(dpi=180)
+        pix = page.get_pixmap(dpi=160)
         b64 = base64.b64encode(pix.tobytes("png")).decode("ascii")
         parts.append({"inline_data": {"mime_type": "image/png", "data": b64}})
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"]
     payload = {
         "contents": [{"parts": parts}],
         "generationConfig": {"responseMimeType": "application/json"},
     }
-    r = requests.post(url, json=payload, timeout=90)
-    r.raise_for_status()
-    raw_text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-    parsed = json.loads(raw_text)
-    parsed["parser_mode"] = "gemini_vision"
-    return parsed
+
+    for model_name in models:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
+        try:
+            r = requests.post(url, json=payload, timeout=90)
+            print(f"Модель {model_name}: статус {r.status_code}")
+            if r.status_code == 404:
+                continue
+            r.raise_for_status()
+            raw_text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+            parsed = json.loads(raw_text)
+            parsed["parser_mode"] = f"gemini_vision:{model_name}"
+            return parsed
+        except Exception as exc:
+            print(f"Ошибка при вызове {model_name}: {exc}")
+
+    return None
 
 
 def main() -> None:
@@ -257,9 +269,8 @@ def main() -> None:
     pdf_resp.raise_for_status()
     pdf_bytes = pdf_resp.content
 
-    if os.environ.get("GEMINI_API_KEY"):
-        data = parse_with_gemini_vision(pdf_bytes, TARGET_GROUP)
-    else:
+    data = parse_with_gemini_vision(pdf_bytes, TARGET_GROUP)
+    if data is None:
         text = extract_pdf_text(pdf_bytes)
         data = {
             "date_or_day": extract_day_and_date(text),
