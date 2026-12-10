@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: "0 15 * * 1-6" # 18:00 МСК (пн-сб)
     - cron: "0 16 * * 1-6" # 19:00 МСК (резервный проход)
-  workflow_dispatch: {}      # Кнопка ручного запуска в интерфейсе GitHub
+  workflow_dispatch: {}
 
 permissions:
   contents: write
@@ -21,7 +21,8 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install requests beautifulsoup4 pypdf pymupdf
+          pip install requests beautifulsoup4 pypdf pymupdf playwright
+          playwright install chromium
 
       - name: Run schedule parser
         env:
