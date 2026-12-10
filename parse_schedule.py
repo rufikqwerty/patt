@@ -26,7 +26,6 @@ def fetch_rendered_page() -> tuple[str, dict[str, str], str]:
         )
         page = context.new_page()
         page.goto(SCHEDULE_PAGE_URL, wait_until="domcontentloaded", timeout=45000)
-        # Даём JS время поставить cookie и догрузить контент
         page.wait_for_timeout(3500)
         try:
             page.wait_for_load_state("networkidle", timeout=15000)
@@ -218,7 +217,7 @@ def parse_with_gemini_vision(pdf_bytes: bytes, target_group: str) -> dict:
         {
             "text": (
                 f"Извлеки из этого PDF расписания для 3 корпуса данные в строгом JSON.\n"
-                f"1) 'date_or_day': дата и/или день недели.\n"
+                f"1) 'date_or_day': точная дата и день недели из шапки расписания (например '11.12 ПЯТНИЦА').\n"
                 f"2) 'bells': объект {{'1': '08:30-09:50', ...}} по расписанию звонков.\n"
                 f"3) 'lessons': массив пар для группы '{target_group}' "
                 f"(элемент: {{'pair': 1, 'subject': '...', 'teacher': '...', 'room': '...'}}; "
@@ -241,7 +240,9 @@ def parse_with_gemini_vision(pdf_bytes: bytes, target_group: str) -> dict:
     r = requests.post(url, json=payload, timeout=90)
     r.raise_for_status()
     raw_text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-    return json.loads(raw_text)
+    parsed = json.loads(raw_text)
+    parsed["parser_mode"] = "gemini_vision"
+    return parsed
 
 
 def main() -> None:
@@ -256,18 +257,15 @@ def main() -> None:
     pdf_resp.raise_for_status()
     pdf_bytes = pdf_resp.content
 
-    text = extract_pdf_text(pdf_bytes)
-    bells = parse_bells_from_text(text)
-    lessons = parse_group_from_text(text, TARGET_GROUP)
-
-    if len(text) < 80 or not bells or not lessons:
+    if os.environ.get("GEMINI_API_KEY"):
         data = parse_with_gemini_vision(pdf_bytes, TARGET_GROUP)
     else:
+        text = extract_pdf_text(pdf_bytes)
         data = {
             "date_or_day": extract_day_and_date(text),
-            "bells": bells,
-            "lessons": lessons,
-            "parser_mode": "text",
+            "bells": parse_bells_from_text(text),
+            "lessons": parse_group_from_text(text, TARGET_GROUP),
+            "parser_mode": "text_fallback",
         }
 
     data["source_pdf"] = pdf_url
