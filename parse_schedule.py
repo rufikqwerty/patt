@@ -17,34 +17,33 @@ OUTPUT_PATH = "docs/schedule.json"
 
 
 def find_building3_pdf_url() -> str:
-    resp = requests.get(SCHEDULE_PAGE_URL, timeout=30)
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    }
+    resp = requests.get(SCHEDULE_PAGE_URL, headers=headers, timeout=30)
+    print("HTTP статус:", resp.status_code, "| Финальный URL:", resp.url, "| Размер HTML:", len(resp.text))
     resp.raise_for_status()
-    soup = BeautifulSoup(resp.text, "html.parser")
 
-    pdf_links = []
+    soup = BeautifulSoup(resp.text, "html.parser")
+    title = soup.title.string.strip() if soup.title and soup.title.string else "нет title"
+    print("Title страницы:", title)
+
+    all_links = []
     for a in soup.find_all("a", href=True):
         href = a["href"].strip()
-        if ".pdf" not in href.lower():
-            continue
-        full_url = urljoin(SCHEDULE_PAGE_URL, href)
-        link_text = " ".join(a.get_text(" ", strip=True).split())
-        parent_text = " ".join(a.parent.get_text(" ", strip=True).split()) if a.parent else ""
-        pdf_links.append((full_url, link_text, parent_text))
+        full_url = urljoin(resp.url, href)
+        txt = " ".join(a.get_text(" ", strip=True).split())
+        all_links.append((txt, full_url))
 
-    print("Найдено PDF-ссылок на странице:", len(pdf_links))
-    for url, ltxt, ptxt in pdf_links:
-        print(f" - text='{ltxt}' | parent='{ptxt[:80]}' | url='{url}'")
+    print("Всего ссылок <a>:", len(all_links))
+    for txt, u in all_links[:40]:
+        print(f" - '{txt[:50]}' -> {u}")
 
-    for url, ltxt, ptxt in pdf_links:
-        combined = f"{ltxt} {ptxt} {url}".lower()
-        if any(k in combined for k in ("3 корпус", "корпус 3", "корп. 3", "корп 3", "3-й корпус", "третий корпус")):
-            return url
+    for _, u in all_links:
+        if ".pdf" in u.lower():
+            return u
 
-    if pdf_links:
-        print("Явного совпадения по 3 корпусу нет, беру первый PDF как резерв:", pdf_links[0][0])
-        return pdf_links[0][0]
-
-    raise RuntimeError("На странице расписания вообще не найдено ни одной PDF-ссылки.")
+    raise RuntimeError("Прямых PDF-ссылок в HTML не найдено.")
 
     candidates = []
     for a in soup.find_all("a", href=True):
