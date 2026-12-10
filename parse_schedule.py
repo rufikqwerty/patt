@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 import fitz
 import requests
 from bs4 import BeautifulSoup
+from playwright.sync_api import sync_playwright
 from pypdf import PdfReader
 
 SCHEDULE_PAGE_URL = "https://patt.karelia.ru/students/schedule/"
@@ -16,11 +17,38 @@ TARGET_GROUP = "2МЭ"
 OUTPUT_PATH = "docs/schedule.json"
 
 
-def resolve_pdf_from_viewer(viewer_url: str, headers: dict) -> str:
+def fetch_rendered_page() -> tuple[str, dict[str, str], str]:
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+            locale="ru-RU",
+        )
+        page = context.new_page()
+        page.goto(SCHEDULE_PAGE_URL, wait_until="domcontentloaded", timeout=45000)
+        # Даём JS время поставить cookie и догрузить контент
+        page.wait_for_timeout(3500)
+        try:
+            page.wait_for_load_state("networkidle", timeout=15000)
+        except Exception:
+            pass
+
+        html = page.content()
+        final_url = page.url
+        cookies = {c["name"]: c["value"] for c in context.cookies()}
+        browser.close()
+    return html, cookies, final_url
+
+
+def resolve_pdf_from_viewer(viewer_url: str, cookies: dict[str, str]) -> str:
     if ".pdf" in viewer_url.lower():
         return viewer_url
 
-    resp = requests.get(viewer_url, headers=headers, timeout=30)
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        "Referer": SCHEDULE_PAGE_URL,
+    }
+    resp = requests.get(viewer_url, headers=headers, cookies=cookies, timeout=30)
     resp.raise_for_status()
 
     m = re.search(r"https?://[^\s\"'<>]+\.pdf|/[^\s\"'<>]+\.pdf", resp.text, flags=re.IGNORECASE)
@@ -37,35 +65,49 @@ def resolve_pdf_from_viewer(viewer_url: str, headers: dict) -> str:
     raise RuntimeError(f"Не удалось извлечь прямой PDF из просмотрщика: {viewer_url}")
 
 
-def find_building3_pdf_url() -> str:
-    headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
-        "Referer": SCHEDULE_PAGE_URL,
-    }
-    resp = requests.get(SCHEDULE_PAGE_URL, headers=headers, timeout=30)
-    html = resp.text
-    print("Status:", resp.status_code, "Final URL:", resp.url, "Length:", len(html))
-    print("Содержит 'pdf.viewer':", "pdf.viewer" in html)
-    print("Содержит '3 корпус' или 'корпус № 3':", ("3 корпус" in html.lower() or "корпус № 3" in html.lower()))
-    print("Начало HTML:\n", html[:1200])
+def find_building3_pdf_url(cookies_out: dict[str, str]) -> str:
+    html, cookies, final_url = fetch_rendered_page()
+    cookies_out.clear()
+    cookies_out.update(cookies)
 
-    # Пробуем вытащить любой pdf.viewer или .pdf прямо регуляркой из сырого HTML
-    matches = re.findall(
-        r"/simai\.data/modal/pdf\.viewer\.php\?[^\"'\s<>]+|https?://[^\"'\s<>]+\.pdf|/upload/[^\"'\s<>]+\.pdf",
-        html,
-        flags=re.IGNORECASE,
-    )
-    print("Совпадений в сыром HTML:", len(matches))
-    for m in matches[:20]:
-        print(" -", m)
+    print("Final URL:", final_url, "| HTML length:", len(html))
+    soup = BeautifulSoup(html, "html.parser")
 
-    if matches:
-        chosen = urljoin(resp.url, matches[0])
-        return resolve_pdf_from_viewer(chosen, headers)
+    candidates = []
+    for heading in soup.find_all(["h1", "h2", "h3", "h4"]):
+        h_text = " ".join(heading.get_text(" ", strip=True).split()).lower()
+        if "учебный корпус № 3" in h_text or "корпус № 3" in h_text or "ленинградская, 11" in h_text:
+            container = heading.find_parent("div", class_=re.compile(r"\brow\b")) or heading.parent
+            if not container:
+                continue
+            for a in container.find_all("a", attrs={"sf-src": True}):
+                sf_src = a.get("sf-src", "").strip()
+                label = " ".join(a.get_text(" ", strip=True).split())
+                if sf_src:
+                    candidates.append((label, urljoin(final_url, sf_src)))
 
-    raise RuntimeError("Сайт вернул HTML без ссылок на расписание.")
+    if not candidates:
+        for a in soup.find_all("a", attrs={"sf-src": True}):
+            sf_src = a.get("sf-src", "").strip()
+            label = " ".join(a.get_text(" ", strip=True).split())
+            if sf_src:
+                candidates.append((label, urljoin(final_url, sf_src)))
+
+    print("Найдено ссылок sf-src:", len(candidates))
+    for label, u in candidates:
+        print(f" - '{label}' -> {u}")
+
+    if not candidates:
+        raise RuntimeError("После рендера страницы ссылки sf-src не найдены.")
+
+    chosen_label, chosen_viewer_url = candidates[0]
+    for label, u in candidates:
+        if "измен" in label.lower() or "распис" in label.lower():
+            chosen_label, chosen_viewer_url = label, u
+            break
+
+    print(f"Выбрано: '{chosen_label}' -> {chosen_viewer_url}")
+    return resolve_pdf_from_viewer(chosen_viewer_url, cookies)
 
 
 def normalize_time_range(raw: str) -> str | None:
@@ -203,8 +245,14 @@ def parse_with_gemini_vision(pdf_bytes: bytes, target_group: str) -> dict:
 
 
 def main() -> None:
-    pdf_url = find_building3_pdf_url()
-    pdf_resp = requests.get(pdf_url, timeout=30)
+    cookies: dict[str, str] = {}
+    pdf_url = find_building3_pdf_url(cookies)
+
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        "Referer": SCHEDULE_PAGE_URL,
+    }
+    pdf_resp = requests.get(pdf_url, headers=headers, cookies=cookies, timeout=30)
     pdf_resp.raise_for_status()
     pdf_bytes = pdf_resp.content
 
