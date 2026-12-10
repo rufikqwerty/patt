@@ -21,6 +21,31 @@ def find_building3_pdf_url() -> str:
     resp.raise_for_status()
     soup = BeautifulSoup(resp.text, "html.parser")
 
+    pdf_links = []
+    for a in soup.find_all("a", href=True):
+        href = a["href"].strip()
+        if ".pdf" not in href.lower():
+            continue
+        full_url = urljoin(SCHEDULE_PAGE_URL, href)
+        link_text = " ".join(a.get_text(" ", strip=True).split())
+        parent_text = " ".join(a.parent.get_text(" ", strip=True).split()) if a.parent else ""
+        pdf_links.append((full_url, link_text, parent_text))
+
+    print("Найдено PDF-ссылок на странице:", len(pdf_links))
+    for url, ltxt, ptxt in pdf_links:
+        print(f" - text='{ltxt}' | parent='{ptxt[:80]}' | url='{url}'")
+
+    for url, ltxt, ptxt in pdf_links:
+        combined = f"{ltxt} {ptxt} {url}".lower()
+        if any(k in combined for k in ("3 корпус", "корпус 3", "корп. 3", "корп 3", "3-й корпус", "третий корпус")):
+            return url
+
+    if pdf_links:
+        print("Явного совпадения по 3 корпусу нет, беру первый PDF как резерв:", pdf_links[0][0])
+        return pdf_links[0][0]
+
+    raise RuntimeError("На странице расписания вообще не найдено ни одной PDF-ссылки.")
+
     candidates = []
     for a in soup.find_all("a", href=True):
         href = a["href"].strip()
