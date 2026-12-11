@@ -2,8 +2,8 @@ name: Update PATT Schedule
 
 on:
   schedule:
-    - cron: "0 15 * * 1-6" # 18:00 МСК (пн-сб)
-    - cron: "0 16 * * 1-6" # 19:00 МСК (резервный проход)
+    # 14:00-20:00 МСК (11:00-17:00 UTC) каждые 15 минут (пн-сб)
+    - cron: "0,15,30,45 11-17 * * 1-6"
   workflow_dispatch: {}
 
 permissions:
