@@ -34,8 +34,8 @@
       "room": ""
     }
   ],
-  "parser_mode": "gemini_vision:gemini-flash-latest",
+  "parser_mode": "gemini_vision:gemini-flash-lite-latest",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/629/wt40zi258pjbrq13h2ptyajzxgg7guud/Izmeneniya-v-raspisanii-na-14.12-PN.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-12 18:34:46"
+  "updated_at_msk": "2026-12-12 19:44:40"
 }
