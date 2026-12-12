@@ -1,5 +1,5 @@
 {
-  "date_or_day": "14.12.2026 г. ПОНЕДЕЛЬНИК",
+  "date_or_day": "14.12.2026 ПОНЕДЕЛЬНИК",
   "bells": {
     "1": "10.00 - 11.20",
     "2": "11.30 - 12.50",
@@ -37,5 +37,5 @@
   "parser_mode": "gemini_vision:gemini-flash-latest",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/629/wt40zi258pjbrq13h2ptyajzxgg7guud/Izmeneniya-v-raspisanii-na-14.12-PN.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-12 16:00:44"
+  "updated_at_msk": "2026-12-12 17:25:54"
 }
