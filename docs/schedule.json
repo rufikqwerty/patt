@@ -1,7 +1,7 @@
 {
   "date_or_day": "15.12.2026 ВТОРНИК",
   "bells": {
-    "1": "08.30 - 9.50",
+    "1": "8.30 - 9.50",
     "2": "10.00 - 11.20",
     "3": "11.50 - 13.10",
     "4": "13.20 - 14.40",
@@ -32,10 +32,22 @@
       "subject": "Нет пары",
       "teacher": "",
       "room": ""
+    },
+    {
+      "pair": 5,
+      "subject": "Нет пары",
+      "teacher": "",
+      "room": ""
+    },
+    {
+      "pair": 6,
+      "subject": "Нет пары",
+      "teacher": "",
+      "room": ""
     }
   ],
   "parser_mode": "gemini_vision:gemini-flash-lite-latest",
-  "source_pdf": "https://patt.karelia.ru/upload/iblock/41e/k1l32e6mkfune2im2t932d9uj7zurg1x/Izmeneniya-v-raspisanii-na-15.12-VT.pdf",
+  "source_pdf": "https://patt.karelia.ru/upload/iblock/f30/ud2435y5fcv44br3bswhv55va8t2s9uz/Izmeneniya-v-raspisanii-na-15.12-VT.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-14 15:29:17"
+  "updated_at_msk": "2026-12-14 17:30:14"
 }
