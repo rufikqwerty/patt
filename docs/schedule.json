@@ -11,13 +11,13 @@
   "lessons": [
     {
       "pair": 1,
-      "subject": "Нет пары",
+      "subject": "нет",
       "teacher": "",
       "room": ""
     },
     {
       "pair": 2,
-      "subject": "Нет пары",
+      "subject": "нет",
       "teacher": "",
       "room": ""
     },
@@ -32,16 +32,10 @@
       "subject": "МДК 01.01 Монтаж и эксплуатация домовых силовых и слаботочных систем",
       "teacher": "Карпов Н.Н.",
       "room": "210Л"
-    },
-    {
-      "pair": 5,
-      "subject": "Нет пары",
-      "teacher": "",
-      "room": ""
     }
   ],
   "parser_mode": "gemini_vision:gemini-flash-lite-latest",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/37b/1gv8cdbu2r9a72llvm4ztb5gcctx4fbt/Izmeneniya-v-raspisanii-na-16.12-SR.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-15 20:19:54"
+  "updated_at_msk": "2026-12-15 21:42:45"
 }
