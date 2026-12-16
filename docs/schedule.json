@@ -4,7 +4,7 @@
     "1": "08:30-09:50",
     "2": "10:00-11:20",
     "3": "11:50-13:10",
-    "Классный час": "13:20-14:00",
+    "4": "13:20-14:00",
     "5": "14:10-15:30"
   },
   "lessons": [
@@ -39,8 +39,8 @@
       "room": ""
     }
   ],
-  "parser_mode": "gemini_vision:gemini-3-flash-preview",
+  "parser_mode": "gemini_vision:gemini-flash-latest",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/b4b/8q0uv9lttjkugqlqncp1o305mpyq8ra9/Izmeneniya-v-raspisanii-na-17.12-CHT.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-16 18:14:48"
+  "updated_at_msk": "2026-12-16 18:51:13"
 }
