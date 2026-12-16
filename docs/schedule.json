@@ -1,7 +1,7 @@
 {
   "date_or_day": "17.12.2026 ЧЕТВЕРГ",
   "bells": {
-    "1": "08.30 - 9.50",
+    "1": "08:30 - 9.50",
     "2": "10.00 - 11.20",
     "3": "11.50 - 13.10",
     "Классный час": "13.20 - 14.00",
@@ -42,5 +42,5 @@
   "parser_mode": "gemini_vision:gemini-flash-lite-latest",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/b4b/8q0uv9lttjkugqlqncp1o305mpyq8ra9/Izmeneniya-v-raspisanii-na-17.12-CHT.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-16 16:30:15"
+  "updated_at_msk": "2026-12-16 17:20:43"
 }
