@@ -1,11 +1,12 @@
 {
-  "date_or_day": "17.12 ЧЕТВЕРГ",
+  "date_or_day": "18.12.2026 ПЯТНИЦА",
   "bells": {
     "1": "08:30-09:50",
     "2": "10:00-11:20",
     "3": "11:50-13:10",
-    "4": "13:20-14:00",
-    "5": "14:10-15:30"
+    "4": "13:20-14:40",
+    "5": "14:50-16:10",
+    "6": "16:20-17:40"
   },
   "lessons": [
     {
@@ -16,21 +17,21 @@
     },
     {
       "pair": 2,
-      "subject": "МДК 03.02 Монтаж, наладка и эксплуатация электрооборудования КОНСУЛЬТАЦИЯ",
-      "teacher": "Хаверинен Е.А.",
-      "room": "202Л"
+      "subject": "МДК 04.02 Ремонт и обслуживание распределительных устройств напряжением до 10 кВ",
+      "teacher": "Костяков В.В.",
+      "room": "205Л"
     },
     {
       "pair": 3,
-      "subject": "МДК 03.02 Монтаж, наладка и эксплуатация электрооборудования КОНСУЛЬТАЦИЯ",
-      "teacher": "Хаверинен Е.А.",
-      "room": "202Л"
+      "subject": "МДК 04.02 Ремонт и обслуживание распределительных устройств напряжением до 10 кВ (диф.зач)",
+      "teacher": "Костяков В.В.",
+      "room": "205Л"
     },
     {
       "pair": 4,
-      "subject": "Нет пары",
-      "teacher": "",
-      "room": ""
+      "subject": "Физическая культура (диф.зач)",
+      "teacher": "Знаменская Н.В.",
+      "room": "Спортзал"
     },
     {
       "pair": 5,
@@ -39,8 +40,8 @@
       "room": ""
     }
   ],
-  "parser_mode": "gemini_vision:gemini-flash-latest",
-  "source_pdf": "https://patt.karelia.ru/upload/iblock/b4b/8q0uv9lttjkugqlqncp1o305mpyq8ra9/Izmeneniya-v-raspisanii-na-17.12-CHT.pdf",
+  "parser_mode": "gemini_vision:gemini-flash-lite-latest",
+  "source_pdf": "https://patt.karelia.ru/upload/iblock/1c2/erym2gfv34qz9u8b200bidjwi120on1m/Izmeneniya-v-raspisanii-na-18.12-PT.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-16 21:17:30"
+  "updated_at_msk": "2026-12-17 14:26:21"
 }
