@@ -6,7 +6,7 @@
     "3": "11:50-13:10",
     "4": "13:20-14:40",
     "5": "14:50-16:10",
-    "6": "16.20-17.40"
+    "6": "16:20-17:40"
   },
   "lessons": [
     {
@@ -43,5 +43,5 @@
   "parser_mode": "gemini_vision:gemini-3-flash-preview",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/1c2/erym2gfv34qz9u8b200bidjwi120on1m/Izmeneniya-v-raspisanii-na-18.12-PT.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-17 20:24:56"
+  "updated_at_msk": "2026-12-17 21:00:21"
 }
