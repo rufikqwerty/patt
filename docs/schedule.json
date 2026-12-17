@@ -11,43 +11,37 @@
   "lessons": [
     {
       "pair": 1,
-      "subject": "Основы электроники",
-      "teacher": "Столповских Н.Р.",
-      "room": "203Л"
+      "subject": "Нет пары",
+      "teacher": "",
+      "room": ""
     },
     {
       "pair": 2,
-      "subject": "Основы электроники",
-      "teacher": "Столповских Н.Р.",
-      "room": "203Л"
+      "subject": "МДК 04.02 Ремонт и обслуживание распределительных устройств напряжением до 10 кВ",
+      "teacher": "Костяков В.В.",
+      "room": "205Л"
     },
     {
       "pair": 3,
-      "subject": "Основы электроники",
-      "teacher": "Столповских Н.Р.",
-      "room": "203Л"
+      "subject": "МДК 04.02 Ремонт и обслуживание распределительных устройств напряжением до 10 кВ (диф.зач)",
+      "teacher": "Костяков В.В.",
+      "room": "205Л"
     },
     {
       "pair": 4,
-      "subject": "Основы электроники",
-      "teacher": "Столповских Н.Р.",
-      "room": "203Л"
+      "subject": "Физическая культура (диф.зач)",
+      "teacher": "Знаменская Н.В.",
+      "room": "Спортзал"
     },
     {
       "pair": 5,
-      "subject": "Классный час",
-      "teacher": "Ильченко С.А.",
-      "room": "201Л"
-    },
-    {
-      "pair": 6,
       "subject": "Нет пары",
       "teacher": "",
       "room": ""
     }
   ],
-  "parser_mode": "gemini_vision:gemini-flash-latest",
+  "parser_mode": "gemini_vision:gemini-flash-lite-latest",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/1c2/erym2gfv34qz9u8b200bidjwi120on1m/Izmeneniya-v-raspisanii-na-18.12-PT.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-17 15:03:15"
+  "updated_at_msk": "2026-12-17 15:59:33"
 }
