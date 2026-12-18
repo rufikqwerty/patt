@@ -1,5 +1,5 @@
 {
-  "date_or_day": "21.12.2026 ПОНЕДЕЛЬНИК",
+  "date_or_day": "21.12.2026 г. ПОНЕДЕЛЬНИК",
   "bells": {
     "1": "10.00 - 11.20",
     "2": "11.30 - 12.50",
@@ -11,7 +11,7 @@
   "lessons": [
     {
       "pair": 1,
-      "subject": "Основы электроники",
+      "subject": "Основы электроники (ЭКЗАМЕН в 9:00)",
       "teacher": "Столповских Н.Р.",
       "room": "203Л"
     },
@@ -34,8 +34,8 @@
       "room": ""
     }
   ],
-  "parser_mode": "gemini_vision:gemini-flash-lite-latest",
+  "parser_mode": "gemini_vision:gemini-flash-latest",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/c13/zfl55y01gxbtqub99scnalf5fvagnmzo/Izmeneniya-v-raspisanii-na-21.12-PN.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-18 16:44:57"
+  "updated_at_msk": "2026-12-18 17:30:14"
 }
