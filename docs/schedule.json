@@ -1,12 +1,12 @@
 {
-  "date_or_day": "18.12.2026 ПЯТНИЦА",
+  "date_or_day": "21.12.2026 ПОНЕДЕЛЬНИК",
   "bells": {
-    "1": "08:30-09:50",
-    "2": "10:00-11:20",
-    "3": "11:50-13:10",
-    "4": "13:20-14:40",
-    "5": "14:50-16:10",
-    "6": "16:20-17:40"
+    "1": "10.00 - 11.20",
+    "2": "11.30 - 12.50",
+    "3": "13.20 - 14.40",
+    "4": "14.50 - 16.10",
+    "5": "16.20 - 17.40",
+    "6": "17.50 - 19.10"
   },
   "lessons": [
     {
@@ -17,31 +17,25 @@
     },
     {
       "pair": 2,
-      "subject": "Основы электроники",
-      "teacher": "Столповских Н.Р.",
-      "room": "203Л"
+      "subject": "Нет пары",
+      "teacher": "",
+      "room": ""
     },
     {
       "pair": 3,
-      "subject": "Основы электроники",
-      "teacher": "Столповских Н.Р.",
-      "room": "203Л"
+      "subject": "Нет пары",
+      "teacher": "",
+      "room": ""
     },
     {
       "pair": 4,
-      "subject": "Основы электроники",
-      "teacher": "Столповских Н.Р.",
-      "room": "203Л"
-    },
-    {
-      "pair": 5,
-      "subject": "Классный час",
-      "teacher": "Ильченко С.А.",
-      "room": "201Л"
+      "subject": "Нет пары",
+      "teacher": "",
+      "room": ""
     }
   ],
-  "parser_mode": "gemini_vision:gemini-3-flash-preview",
-  "source_pdf": "https://patt.karelia.ru/upload/iblock/1c2/erym2gfv34qz9u8b200bidjwi120on1m/Izmeneniya-v-raspisanii-na-18.12-PT.pdf",
+  "parser_mode": "gemini_vision:gemini-flash-lite-latest",
+  "source_pdf": "https://patt.karelia.ru/upload/iblock/c13/zfl55y01gxbtqub99scnalf5fvagnmzo/Izmeneniya-v-raspisanii-na-21.12-PN.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-17 21:00:21"
+  "updated_at_msk": "2026-12-18 14:28:56"
 }
