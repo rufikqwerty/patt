@@ -11,9 +11,9 @@
   "lessons": [
     {
       "pair": 1,
-      "subject": "Биология",
-      "teacher": "Фомичева М.Н.",
-      "room": "405"
+      "subject": "Основы электроники",
+      "teacher": "Столповских Н.Р.",
+      "room": "203Л"
     },
     {
       "pair": 2,
@@ -37,5 +37,5 @@
   "parser_mode": "gemini_vision:gemini-flash-lite-latest",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/c13/zfl55y01gxbtqub99scnalf5fvagnmzo/Izmeneniya-v-raspisanii-na-21.12-PN.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-19 14:22:29"
+  "updated_at_msk": "2026-12-19 14:55:47"
 }
