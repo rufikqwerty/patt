@@ -1,12 +1,12 @@
 {
   "date_or_day": "22.12.2026 ВТОРНИК",
   "bells": {
-    "1": "8.30 - 9.50",
-    "2": "10.00 - 11.20",
-    "3": "11.50 - 13.10",
-    "4": "13.20 - 14.40",
-    "5": "14.50 - 16.10",
-    "6": "16.20 - 17.40"
+    "1": "08:30-09:50",
+    "2": "10:00-11:20",
+    "3": "11:50-13:10",
+    "4": "13:20-14:40",
+    "5": "14:50-16:10",
+    "6": "16:20-17:40"
   },
   "lessons": [
     {
@@ -37,5 +37,5 @@
   "parser_mode": "gemini_vision:gemini-3-flash-preview",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/d4b/2rv4n4ubo29g9aed7xjbf995kotorf7a/Izmeneniya-v-raspisanii-na-22.12-VT.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-21 19:13:53"
+  "updated_at_msk": "2026-12-21 19:57:18"
 }
