@@ -1,5 +1,5 @@
 {
-  "date_or_day": "22.12.2026 ВТОРНИК",
+  "date_or_day": "22.12 ВТОРНИК",
   "bells": {
     "1": "08:30-09:50",
     "2": "10:00-11:20",
@@ -37,5 +37,5 @@
   "parser_mode": "gemini_vision:gemini-3-flash-preview",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/d4b/2rv4n4ubo29g9aed7xjbf995kotorf7a/Izmeneniya-v-raspisanii-na-22.12-VT.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-21 17:29:19"
+  "updated_at_msk": "2026-12-21 18:17:06"
 }
