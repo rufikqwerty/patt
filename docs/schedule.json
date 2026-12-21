@@ -12,30 +12,30 @@
     {
       "pair": 1,
       "subject": "Нет пары",
-      "teacher": "",
-      "room": ""
+      "teacher": null,
+      "room": null
     },
     {
       "pair": 2,
       "subject": "Нет пары",
-      "teacher": "",
-      "room": ""
+      "teacher": null,
+      "room": null
     },
     {
       "pair": 3,
       "subject": "Нет пары",
-      "teacher": "",
-      "room": ""
+      "teacher": null,
+      "room": null
     },
     {
       "pair": 4,
       "subject": "Нет пары",
-      "teacher": "",
-      "room": ""
+      "teacher": null,
+      "room": null
     }
   ],
-  "parser_mode": "gemini_vision:gemini-3-flash-preview",
+  "parser_mode": "gemini_vision:gemini-flash-lite-latest",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/d4b/2rv4n4ubo29g9aed7xjbf995kotorf7a/Izmeneniya-v-raspisanii-na-22.12-VT.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-21 19:57:18"
+  "updated_at_msk": "2026-12-21 20:32:49"
 }
