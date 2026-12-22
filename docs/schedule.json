@@ -40,8 +40,8 @@
       "room": ""
     }
   ],
-  "parser_mode": "gemini_vision:gemini-flash-lite-latest",
+  "parser_mode": "gemini_vision:gemini-3-flash-preview",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/6b6/cuidxcd2gomx7mgjeims7adq74pn2c3f/Izmeneniya-v-raspisanii-na-23.12-SR.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-22 17:07:54"
+  "updated_at_msk": "2026-12-22 17:57:45"
 }
