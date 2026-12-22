@@ -1,41 +1,47 @@
 {
-  "date_or_day": "22.12.2026 ВТОРНИК",
+  "date_or_day": "23.12.2026 СРЕДА",
   "bells": {
-    "1": "08:30-09:50",
-    "2": "10:00-11:20",
-    "3": "11:50-13:10",
-    "4": "13:20-14:40",
-    "5": "14:50-16:10",
-    "6": "16:20-17:40"
+    "1": "8.30 - 9.50",
+    "2": "10.00 - 11.20",
+    "3": "11.50 - 13.10",
+    "4": "13.20 - 14.40",
+    "5": "14.50 - 16.10",
+    "6": "16.20 - 17.40"
   },
   "lessons": [
     {
       "pair": 1,
-      "subject": "Нет пары",
-      "teacher": null,
-      "room": null
+      "subject": "МДК 05.01 Технология работ по профессии 19861 Электромонтер по ремонту и обслуживанию электрооборудования ЭКЗАМЕН в 9:00",
+      "teacher": "Станев М.М.",
+      "room": "402"
     },
     {
       "pair": 2,
       "subject": "Нет пары",
-      "teacher": null,
-      "room": null
+      "teacher": "",
+      "room": ""
     },
     {
       "pair": 3,
       "subject": "Нет пары",
-      "teacher": null,
-      "room": null
+      "teacher": "",
+      "room": ""
     },
     {
       "pair": 4,
       "subject": "Нет пары",
-      "teacher": null,
-      "room": null
+      "teacher": "",
+      "room": ""
+    },
+    {
+      "pair": 5,
+      "subject": "Нет пары",
+      "teacher": "",
+      "room": ""
     }
   ],
   "parser_mode": "gemini_vision:gemini-flash-lite-latest",
-  "source_pdf": "https://patt.karelia.ru/upload/iblock/d4b/2rv4n4ubo29g9aed7xjbf995kotorf7a/Izmeneniya-v-raspisanii-na-22.12-VT.pdf",
+  "source_pdf": "https://patt.karelia.ru/upload/iblock/6b6/cuidxcd2gomx7mgjeims7adq74pn2c3f/Izmeneniya-v-raspisanii-na-23.12-SR.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-22 14:30:45"
+  "updated_at_msk": "2026-12-22 15:14:56"
 }
