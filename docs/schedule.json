@@ -11,9 +11,9 @@
   "lessons": [
     {
       "pair": 1,
-      "subject": "МДК 05.01 Технология работ по профессии 19861 Электромонтер по ремонту и обслуживанию электрооборудования ЭКЗАМЕН в 9:00",
-      "teacher": "Станев М.М.",
-      "room": "402"
+      "subject": "Русский язык ЭКЗАМЕН в 9:00",
+      "teacher": "Горбаченко Е.Г.",
+      "room": "302"
     },
     {
       "pair": 2,
@@ -38,10 +38,16 @@
       "subject": "Нет пары",
       "teacher": "",
       "room": ""
+    },
+    {
+      "pair": 6,
+      "subject": "Нет пары",
+      "teacher": "",
+      "room": ""
     }
   ],
   "parser_mode": "gemini_vision:gemini-flash-lite-latest",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/6b6/cuidxcd2gomx7mgjeims7adq74pn2c3f/Izmeneniya-v-raspisanii-na-23.12-SR.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-22 15:14:56"
+  "updated_at_msk": "2026-12-22 16:11:10"
 }
