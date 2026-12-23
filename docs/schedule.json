@@ -1,5 +1,5 @@
 {
-  "date_or_day": "ЧЕТВЕРГ",
+  "date_or_day": "24.12.2026 ЧЕТВЕРГ",
   "bells": {
     "1": "8.30 - 9.50",
     "2": "10.00 - 11.20",
@@ -43,5 +43,5 @@
   "parser_mode": "gemini_vision:gemini-flash-lite-latest",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/2a8/7v8boz8vwhkkudw9vnpzjsad7sojzv2u/Izmeneniya-v-raspisanii-na-24.12-CHT.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-23 15:22:46"
+  "updated_at_msk": "2026-12-23 16:31:10"
 }
