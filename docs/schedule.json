@@ -1,12 +1,12 @@
 {
-  "date_or_day": "24.12 ЧЕТВЕРГ",
+  "date_or_day": "ЧЕТВЕРГ",
   "bells": {
-    "1": "08:30-09:50",
-    "2": "10:00-11:20",
-    "3": "11:50-13:10",
-    "4": "13:20-14:40",
-    "5": "14:50-16:10",
-    "6": "16:20-17:40"
+    "1": "8.30 - 9.50",
+    "2": "10.00 - 11.20",
+    "3": "11.50 - 13.10",
+    "4": "13.20 - 14.40",
+    "5": "14.50 - 16.10",
+    "6": "16.20 - 17.40"
   },
   "lessons": [
     {
@@ -40,8 +40,8 @@
       "room": ""
     }
   ],
-  "parser_mode": "gemini_vision:gemini-3-flash-preview",
+  "parser_mode": "gemini_vision:gemini-flash-lite-latest",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/2a8/7v8boz8vwhkkudw9vnpzjsad7sojzv2u/Izmeneniya-v-raspisanii-na-24.12-CHT.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-23 20:00:54"
+  "updated_at_msk": "2026-12-23 20:44:09"
 }
