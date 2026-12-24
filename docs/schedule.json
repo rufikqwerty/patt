@@ -25,10 +25,16 @@
       "subject": "Нет пары",
       "teacher": "",
       "room": ""
+    },
+    {
+      "pair": 5,
+      "subject": "Нет пары",
+      "teacher": "",
+      "room": ""
     }
   ],
-  "parser_mode": "gemini_vision:gemini-flash-lite-latest",
+  "parser_mode": "gemini_vision:gemini-flash-latest",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/32e/xz327szqohv7p02fsgoybc8dusk1uvzw/Izmeneniya-v-raspisanii-na-25.12-PT.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-24 14:35:21"
+  "updated_at_msk": "2026-12-24 15:25:10"
 }
