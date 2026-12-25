@@ -1,16 +1,16 @@
 {
-  "date_or_day": "25.12.2026 ПЯТНИЦА",
+  "date_or_day": "25.12 ПЯТНИЦА",
   "bells": {
     "1": "08:30-09:50",
     "2": "10:00-11:20",
-    "3": "11:40-13:00",
+    "3": "11:50-13:10",
     "4": "13:20-14:40",
-    "5": "15:00-16:20"
+    "5": "14:50-16:10"
   },
   "lessons": [
     {
       "pair": 1,
-      "subject": "МДК 03.02 Монтаж, наладка и эксплуатация электрооборудования ЭКЗАМЕН в 9:00",
+      "subject": "МДК 03.02 Монтаж, наладка и эксплуатация электрооборудования ЭКЗАМЕН В 9:00",
       "teacher": "Хаверинен Е.А.",
       "room": "202Л"
     },
@@ -31,16 +31,10 @@
       "subject": "Нет пары",
       "teacher": "",
       "room": ""
-    },
-    {
-      "pair": 5,
-      "subject": "Нет пары",
-      "teacher": "",
-      "room": ""
     }
   ],
   "parser_mode": "gemini_vision:gemini-3-flash-preview",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/32e/xz327szqohv7p02fsgoybc8dusk1uvzw/Izmeneniya-v-raspisanii-na-25.12-PT.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-25 15:06:45"
+  "updated_at_msk": "2026-12-25 15:58:24"
 }
