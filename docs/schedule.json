@@ -27,8 +27,8 @@
       "room": ""
     }
   ],
-  "parser_mode": "gemini_vision:gemini-flash-lite-latest",
+  "parser_mode": "gemini_vision:gemini-flash-latest",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/32e/xz327szqohv7p02fsgoybc8dusk1uvzw/Izmeneniya-v-raspisanii-na-25.12-PT.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-25 18:54:17"
+  "updated_at_msk": "2026-12-25 19:32:30"
 }
