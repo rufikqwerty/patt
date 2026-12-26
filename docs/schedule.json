@@ -1,6 +1,6 @@
 {
   "date_or_day": "25.12.2026 ПЯТНИЦА",
-  "bells": {},
+  "bells": null,
   "lessons": [
     {
       "pair": 1,
@@ -11,24 +11,24 @@
     {
       "pair": 2,
       "subject": "Нет пары",
-      "teacher": "",
-      "room": ""
+      "teacher": "Нет пары",
+      "room": "Нет пары"
     },
     {
       "pair": 3,
       "subject": "Нет пары",
-      "teacher": "",
-      "room": ""
+      "teacher": "Нет пары",
+      "room": "Нет пары"
     },
     {
       "pair": 4,
       "subject": "Нет пары",
-      "teacher": "",
-      "room": ""
+      "teacher": "Нет пары",
+      "room": "Нет пары"
     }
   ],
-  "parser_mode": "gemini_vision:gemini-flash-lite-latest",
+  "parser_mode": "gemini_vision:gemini-3.1-flash-lite-preview",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/32e/xz327szqohv7p02fsgoybc8dusk1uvzw/Izmeneniya-v-raspisanii-na-25.12-PT.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-26 14:58:43"
+  "updated_at_msk": "2026-12-26 15:34:49"
 }
