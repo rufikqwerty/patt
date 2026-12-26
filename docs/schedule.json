@@ -1,12 +1,6 @@
 {
   "date_or_day": "25.12 ПЯТНИЦА",
-  "bells": {
-    "1": "08:30-09:50",
-    "2": "10:00-11:20",
-    "3": "11:50-13:10",
-    "4": "13:20-14:40",
-    "5": "14:50-16:10"
-  },
+  "bells": {},
   "lessons": [
     {
       "pair": 1,
@@ -36,5 +30,5 @@
   "parser_mode": "gemini_vision:gemini-3-flash-preview",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/32e/xz327szqohv7p02fsgoybc8dusk1uvzw/Izmeneniya-v-raspisanii-na-25.12-PT.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-26 18:14:09"
+  "updated_at_msk": "2026-12-26 18:45:19"
 }
