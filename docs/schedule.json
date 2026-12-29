@@ -1,18 +1,25 @@
 {
-  "date_or_day": "25.12.2026 ПЯТНИЦА",
-  "bells": {},
+  "date_or_day": "11.01.2027 ПОНЕДЕЛЬНИК",
+  "bells": {
+    "1": "10.00 - 11.20",
+    "2": "11.30 - 12.50",
+    "3": "13.20 - 14.40",
+    "4": "14.50 - 16.10",
+    "5": "16.20 - 17.40",
+    "6": "17.50 - 19.10"
+  },
   "lessons": [
     {
       "pair": 1,
-      "subject": "МДК 03.02 Монтаж, наладка и эксплуатация электрооборудования ЭКЗАМЕН В 9:00",
+      "subject": "МДК 02.01 Эксплуатация и обслуживание линий электропередач",
       "teacher": "Хаверинен Е.А.",
       "room": "202Л"
     },
     {
       "pair": 2,
-      "subject": "Нет пары",
-      "teacher": "",
-      "room": ""
+      "subject": "МДК 02.01 Эксплуатация и обслуживание линий электропередач",
+      "teacher": "Хаверинен Е.А.",
+      "room": "202Л"
     },
     {
       "pair": 3,
@@ -25,10 +32,22 @@
       "subject": "Нет пары",
       "teacher": "",
       "room": ""
+    },
+    {
+      "pair": 5,
+      "subject": "Нет пары",
+      "teacher": "",
+      "room": ""
+    },
+    {
+      "pair": 6,
+      "subject": "Нет пары",
+      "teacher": "",
+      "room": ""
     }
   ],
   "parser_mode": "gemini_vision:gemini-flash-lite-latest",
-  "source_pdf": "https://patt.karelia.ru/upload/iblock/32e/xz327szqohv7p02fsgoybc8dusk1uvzw/Izmeneniya-v-raspisanii-na-25.12-PT.pdf",
+  "source_pdf": "https://patt.karelia.ru/upload/iblock/255/hs1s6yfv9wnr913tg83m1uvwla1ybprg/Izmeneniya-v-raspisanii-na-11.01-PN.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-29 15:24:46"
+  "updated_at_msk": "2026-12-29 16:31:36"
 }
