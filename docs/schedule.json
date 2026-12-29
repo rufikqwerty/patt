@@ -11,31 +11,31 @@
   "lessons": [
     {
       "pair": 1,
-      "subject": "МДК 02.01 Эксплуатация и обслуживание линий электропередач",
-      "teacher": "Хаверинен Е.А.",
-      "room": "202Л"
+      "subject": "Электротехника",
+      "teacher": "Столповских Н.Р.",
+      "room": "203Л"
     },
     {
       "pair": 2,
-      "subject": "МДК 02.01 Эксплуатация и обслуживание линий электропередач",
-      "teacher": "Хаверинен Е.А.",
-      "room": "202Л"
+      "subject": "МДК 01.02 Обеспечение контроля, учета и регулирования бесперебойной поставки электрической энергии потребителям",
+      "teacher": "Станев М.М.",
+      "room": "402"
     },
     {
       "pair": 3,
-      "subject": "Нет пары",
-      "teacher": "",
-      "room": ""
+      "subject": "История России",
+      "teacher": "Раппана И.В.",
+      "room": "301"
     },
     {
       "pair": 4,
-      "subject": "Нет пары",
-      "teacher": "",
-      "room": ""
+      "subject": "Основы бережливого производства",
+      "teacher": "Ильченко С.А.",
+      "room": "201Л"
     }
   ],
-  "parser_mode": "gemini_vision:gemini-flash-lite-latest",
+  "parser_mode": "gemini_vision:gemini-3-flash-preview",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/255/hs1s6yfv9wnr913tg83m1uvwla1ybprg/Izmeneniya-v-raspisanii-na-11.01-PN.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-29 20:30:16"
+  "updated_at_msk": "2026-12-29 21:08:41"
 }
