@@ -3,38 +3,26 @@
   "bells": {},
   "lessons": [
     {
-      "pair": 0,
-      "subject": "9:00 - церемония поднятия флага, гимн 9:20 - разговоры о важном",
-      "teacher": "Карпов Н.Н.",
-      "room": "210Л"
-    },
-    {
       "pair": 1,
-      "subject": "Литература",
-      "teacher": "Горбаченко Е.Г.",
-      "room": "302"
+      "subject": "Электротехника",
+      "teacher": "Столповских Н.Р.",
+      "room": "203Л"
     },
     {
       "pair": 2,
-      "subject": "Информатика",
-      "teacher": "Ярина П.И.",
-      "room": "410"
+      "subject": "История России",
+      "teacher": "Раппана И.В.",
+      "room": "301"
     },
     {
       "pair": 3,
-      "subject": "Математика",
-      "teacher": "Малютина И.К.",
-      "room": "405"
-    },
-    {
-      "pair": 4,
-      "subject": "Нет пары",
-      "teacher": "",
-      "room": ""
+      "subject": "МДК 04.01 Обслуживание оборудования с автоматическим регулированием технологического процесса",
+      "teacher": "Карпов Н.Н.",
+      "room": "210Л"
     }
   ],
   "parser_mode": "gemini_vision:gemini-flash-lite-latest",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/831/rq5lgn081azr0x4ebjm9jy43zlcuyq35/raspisanie-zanyatiy-2026_2027-2-sem.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-30 18:17:52"
+  "updated_at_msk": "2026-12-30 19:15:05"
 }
