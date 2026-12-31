@@ -1,18 +1,17 @@
 {
-  "date_or_day": "Нечетная неделя/четная неделя 2026 г.",
+  "date_or_day": "Нечетная неделя/четная неделя",
   "bells": {
-    "0": "09:00-09:50",
     "1": "08:30-09:50",
     "2": "10:00-11:20",
     "3": "11:30-12:50",
-    "4": "13:30-14:50",
-    "5": "15:00-16:20"
+    "4": "13:20-14:40",
+    "5": "14:50-16:10"
   },
   "lessons": [
     {
       "day": "ПОНЕДЕЛЬНИК",
       "pair": 0,
-      "subject": "9:00 - церемония поднятия флага, гимн / 9:20 - разговоры о важном",
+      "subject": "Разговоры о важном",
       "teacher": "Ильченко С.А.",
       "room": "201Л"
     },
@@ -157,8 +156,8 @@
       "room": "402"
     }
   ],
-  "parser_mode": "gemini_vision:gemini-3.6-flash",
+  "parser_mode": "gemini_vision:gemini-3.5-flash",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/831/rq5lgn081azr0x4ebjm9jy43zlcuyq35/raspisanie-zanyatiy-2026_2027-2-sem.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2026-12-31 16:31:25"
+  "updated_at_msk": "2026-12-31 17:24:06"
 }
