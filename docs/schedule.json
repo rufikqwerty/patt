@@ -1,5 +1,5 @@
 {
-  "date_or_day": "Нечетная неделя/четная неделя",
+  "date_or_day": "Нечетная неделя/четная неделя 2026 г.",
   "bells": {},
   "lessons": [
     {
@@ -122,6 +122,13 @@
       "room": "201Л"
     },
     {
+      "day": "ЧЕТВЕРГ",
+      "pair": 5,
+      "subject": "Нет пары",
+      "teacher": "",
+      "room": ""
+    },
+    {
       "day": "ПЯТНИЦА",
       "pair": 1,
       "subject": "МДК 01.01 Монтаж и эксплуатация домовых силовых и слаботочных систем",
@@ -153,5 +160,5 @@
   "parser_mode": "gemini_vision:gemini-flash-latest",
   "source_pdf": "https://patt.karelia.ru/upload/iblock/831/rq5lgn081azr0x4ebjm9jy43zlcuyq35/raspisanie-zanyatiy-2026_2027-2-sem.pdf",
   "group": "2МЭ",
-  "updated_at_msk": "2027-01-02 20:30:05"
+  "updated_at_msk": "2027-01-02 20:57:54"
 }
